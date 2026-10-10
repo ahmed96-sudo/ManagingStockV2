@@ -46,10 +46,10 @@ export function SelectField({ label, error, className, children, ...p }: SelectH
 export function SearchInput({ value, onChange, placeholder, className }: { value: string; onChange: (v: string) => void; placeholder?: string; className?: string }) {
   return (
     <div className={cx('relative min-w-0', className)}>
-      <Search className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
+      <Search className="pointer-events-none absolute inset-s-3 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
       <input type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder ?? t('common.search')} aria-label={placeholder ?? t('common.search')} className="input ps-9 pe-9 [&::-webkit-search-cancel-button]:hidden" />
       {value && (
-        <button type="button" onClick={() => onChange('')} aria-label={t('common.clear')} className="absolute end-1.5 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-muted hover:bg-surface-2">
+        <button type="button" onClick={() => onChange('')} aria-label={t('common.clear')} className="absolute inset-e-1.5 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-muted hover:bg-surface-2">
           <X className="size-4" />
         </button>
       )}
