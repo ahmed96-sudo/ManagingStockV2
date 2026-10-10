@@ -1,0 +1,230 @@
+@import 'tailwindcss';
+
+/* Brand: navy #43546d + cyan #00e5ff. Cyan is used for fills/indicators and on dark surfaces;
+   text-on-light accent uses a deeper cyan (--accent-ink) to keep 4.5:1 contrast. */
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #eef1f6;
+  --line: #dde2eb;
+  --text: #1b2431;
+  --muted: #566376;
+  --primary: #43546d;
+  --primary-hover: #364457;
+  --primary-fg: #ffffff;
+  --accent: #00e5ff;
+  --accent-ink: #00778a;
+  --accent-soft: #e0fbff;
+  --sidebar: #243044;
+  --sidebar-fg: #c6d0df;
+  --sidebar-line: #33425a;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --warn: #a3470a;
+  --warn-soft: #fff1e0;
+  --ok: #067647;
+  --ok-soft: #e3f6ec;
+  --chart-1: #3a5fa5;
+  --chart-2: #0097ad;
+  --shadow: 0 1px 2px rgb(27 36 49 / 0.06), 0 4px 14px rgb(27 36 49 / 0.06);
+  --shadow-lg: 0 8px 30px rgb(27 36 49 / 0.18);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #121923;
+  --surface: #1b2635;
+  --surface-2: #232f42;
+  --line: #2f3d52;
+  --text: #e9edf3;
+  --muted: #9dabbf;
+  --primary: #00d9f2;
+  --primary-hover: #33e3f6;
+  --primary-fg: #04222a;
+  --accent: #00e5ff;
+  --accent-ink: #4fe9fb;
+  --accent-soft: #0e3a45;
+  --sidebar: #0f151e;
+  --sidebar-fg: #aab6c8;
+  --sidebar-line: #212c3c;
+  --danger: #ff8a7d;
+  --danger-soft: #3a1f1d;
+  --warn: #ffb36b;
+  --warn-soft: #3a2a14;
+  --ok: #5fd39a;
+  --ok-soft: #12332a;
+  --chart-1: #5b7fd0;
+  --chart-2: #14b9ce;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 14px rgb(0 0 0 / 0.25);
+  --shadow-lg: 0 8px 30px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #121923;
+    --surface: #1b2635;
+    --surface-2: #232f42;
+    --line: #2f3d52;
+    --text: #e9edf3;
+    --muted: #9dabbf;
+    --primary: #00d9f2;
+    --primary-hover: #33e3f6;
+    --primary-fg: #04222a;
+    --accent-ink: #4fe9fb;
+    --accent-soft: #0e3a45;
+    --sidebar: #0f151e;
+    --sidebar-fg: #aab6c8;
+    --sidebar-line: #212c3c;
+    --danger: #ff8a7d;
+    --danger-soft: #3a1f1d;
+    --warn: #ffb36b;
+    --warn-soft: #3a2a14;
+    --ok: #5fd39a;
+    --ok-soft: #12332a;
+    --chart-1: #5b7fd0;
+    --chart-2: #14b9ce;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 14px rgb(0 0 0 / 0.25);
+    --shadow-lg: 0 8px 30px rgb(0 0 0 / 0.5);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', 'IBM Plex Sans Arabic', sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-fg: var(--sidebar-fg);
+  --color-sidebar-line: var(--sidebar-line);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --shadow-card: var(--shadow);
+  --shadow-pop: var(--shadow-lg);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection {
+  background: var(--accent);
+  color: #06222a;
+}
+:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+/* Direction-aware icons (chevrons/arrows) */
+[dir='rtl'] .flip-rtl {
+  transform: scaleX(-1);
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold whitespace-nowrap transition-colors duration-150 select-none disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-primary text-primary-fg hover:bg-primary-hover;
+  }
+  .btn-soft {
+    @apply border border-line bg-surface text-ink hover:bg-surface-2;
+  }
+  .btn-ghost {
+    @apply text-muted hover:bg-surface-2 hover:text-ink;
+  }
+  .btn-danger {
+    @apply bg-danger-soft text-danger hover:brightness-95;
+  }
+  .btn-sm {
+    @apply min-h-8 px-3 text-[13px];
+  }
+  .input {
+    @apply min-h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-ink placeholder:text-muted/70 transition-colors disabled:bg-surface-2 disabled:opacity-70;
+  }
+  .input:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--primary) 45%, var(--line));
+  }
+  .input:focus-visible {
+    outline-offset: 0;
+    border-color: var(--accent-ink);
+  }
+  .card {
+    @apply rounded-xl border border-line bg-surface shadow-card;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sheet {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+.anim-rise {
+  animation: rise 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.anim-fade {
+  animation: fade 0.2s ease-out both;
+}
+.anim-sheet {
+  animation: sheet 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
