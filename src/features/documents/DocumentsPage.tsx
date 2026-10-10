@@ -114,12 +114,13 @@ export function DocModal({ id, onClose, onChanged }: { id: number; onClose: () =
       </Modal>
       <ConfirmModal open={confirmDel} onClose={() => setConfirmDel(false)} danger loading={busy} title={t('doc.delete')} message={t('doc.deleteMsg')} confirmLabel={t('common.delete')}
         onConfirm={async () => { const r = await run(() => api(`/documents/${id}`, { method: 'DELETE' }), t('common.deleted')); if (r.ok) { setConfirmDel(false); onChanged(); onClose() } }} />
-      {converting && d && (
+      {converting && d && convertible && (
         <Modal open onClose={() => setConverting(false)} title={t('doc.convertTitle', { number: d.number })} footer={<>
           <Button variant="soft" onClick={() => setConverting(false)}>{t('common.cancel')}</Button>
           <Button loading={busy} disabled={!!convertProblem} onClick={async () => {
             const r = await run(() => api<Doc>(`/documents/${id}/convert`, { method: 'POST', body: d.type === 'draft' ? { payments: toPayments(pay) } : {} }), t('doc.converted'))
             if (r.ok) { setConverting(false); onChanged(); doc.reload() }
+            else { doc.reload(); onChanged() } // e.g. someone else already converted it: show its real state
           }}>{t('doc.convert')}</Button>
         </>}>
           <p className="mb-3 text-sm text-muted">{d.type === 'draft' ? t('doc.convertDraftHint') : t('doc.convertHint')}</p>

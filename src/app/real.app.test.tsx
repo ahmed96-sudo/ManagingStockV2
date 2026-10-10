@@ -70,4 +70,33 @@ describe('real mode screens', () => {
     await u.click(screen.getByRole('button', { name: 'Sign in' }))
     expect(await screen.findByText('Invalid email or password')).toBeInTheDocument()
   })
+
+  it('shows the real document when a convert is refused because someone else already converted it', async () => {
+    const manager = { id: 2, name: 'Mia', email: 'mia@x.com', role: 'manager', isActive: true }
+    const base = { id: 5, year: 2026, seq: 1, clientId: 1, userId: 9, documentDate: '2026-10-01', subtotal: '10.00', discountTotal: '0.00', tvaTotal: '0.00', total: '10.00', relatedDocumentId: null, note: null, createdAt: '2026-10-01 10:00:00+00' }
+    let converted = false
+    await renderReal('/documents', (path, init) => {
+      if (path === '/auth/csrf') return { json: { csrfToken: 't' } }
+      if (path === '/auth/me') return { json: { ...manager, csrfToken: 't' } }
+      if (path === '/documents/5/convert' && init.method === 'POST') { converted = true; return { status: 409, json: { error: 'A invoice cannot be converted' } } }
+      if (path === '/documents/5') {
+        const client = { id: 1, name: 'Alice', ice: 'ICE1', email: null, address: null, phone: null }
+        return { json: converted ? { ...base, type: 'invoice', number: 'INV-2026-0001', client, lines: [], payments: [], credits: [] } : { ...base, type: 'draft', number: 'DRF-2026-0001', client, lines: [], payments: [], credits: [] } }
+      }
+      if (path.startsWith('/documents')) return { json: [{ ...base, type: converted ? 'invoice' : 'draft', number: converted ? 'INV-2026-0001' : 'DRF-2026-0001', clientName: 'Alice' }] }
+      return { json: [] }
+    })
+    const u = userEvent.setup()
+    await u.click((await screen.findAllByText('DRF-2026-0001'))[0]) // the list renders each row for both layouts
+    await u.click(await screen.findByRole('button', { name: 'Convert to invoice' }))
+    const dialogTitle = await screen.findByText('Convert DRF-2026-0001 to an invoice')
+    expect(dialogTitle).toBeInTheDocument()
+    const buttons = screen.getAllByRole('button', { name: 'Convert to invoice' })
+    await u.click(buttons[buttons.length - 1]) // the one inside the dialog
+    expect(await screen.findByText('A invoice cannot be converted')).toBeInTheDocument() // the server's refusal is still shown
+    await waitFor(() => expect(screen.queryByText(/Convert .* to an invoice/)).not.toBeInTheDocument()) // dialog closed itself
+    expect(await screen.findAllByText('INV-2026-0001')).not.toHaveLength(0) // modal and list show the real state
+    expect(screen.queryByRole('button', { name: 'Convert to invoice' })).not.toBeInTheDocument()
+    expect(calls.filter((c) => c.path === '/documents/5').length).toBeGreaterThanOrEqual(2) // reloaded after the refusal
+  })
 })
